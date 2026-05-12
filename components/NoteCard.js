@@ -12,7 +12,7 @@ import { CATEGORY_COLORS, formatDate } from '../constants/mockData';
  * NoteCard – Renders a single note item with category badge, title,
  * content preview, and date. Wrapped in Pressable with press animation.
  */
-const NoteCard = ({ note, theme, index, dimensions }) => {
+const NoteCard = ({ note, theme, index, dimensions, onPress, onLongPress }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -64,6 +64,8 @@ const NoteCard = ({ note, theme, index, dimensions }) => {
       <Pressable
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
+        onPress={onPress}
+        onLongPress={onLongPress}
         style={({ pressed }) => [
           composedCardStyle,
           isTablet && styles.cardTablet,

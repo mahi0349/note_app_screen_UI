@@ -14,20 +14,25 @@ import {
   StatusBar,
   Animated,
 } from 'react-native';
+import { CATEGORY_COLORS } from '../constants/mockData';
 
 /**
  * NoteEditorScreen – View 2
  * A note creation/editing screen with title input, multiline content body,
  * ImageBackground header, KeyboardAvoidingView, Save and Back buttons.
  */
-const NoteEditorScreen = ({ theme, isDarkMode, onGoBack }) => {
+const NoteEditorScreen = ({ theme, isDarkMode, onGoBack, note, onSave, onDelete }) => {
   const dimensions = useWindowDimensions();
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
+  const [title, setTitle] = useState(note ? note.title : '');
+  const [content, setContent] = useState(note ? note.content : '');
+  const [category, setCategory] = useState(note ? note.category : 'Personal');
+  const [pinned, setPinned] = useState(note ? (note.pinned || false) : false);
+
   const [isTitleFocused, setIsTitleFocused] = useState(false);
   const [isContentFocused, setIsContentFocused] = useState(false);
   const saveScale = useRef(new Animated.Value(1)).current;
   const backScale = useRef(new Animated.Value(1)).current;
+  const deleteScale = useRef(new Animated.Value(1)).current;
 
   const isTablet = dimensions.width >= 768;
   const headerHeight = isTablet ? 220 : 180;
@@ -51,6 +56,17 @@ const NoteEditorScreen = ({ theme, isDarkMode, onGoBack }) => {
       tension: 100,
       useNativeDriver: true,
     }).start();
+  };
+
+  const handleSaveNote = () => {
+    onSave({
+      id: note ? note.id : undefined,
+      title: title.trim() || 'Untitled Note',
+      content: content.trim(),
+      category: category,
+      pinned: pinned,
+      date: note ? note.date : undefined,
+    });
   };
 
   // Use StyleSheet.flatten to build the dynamic title input style
@@ -127,7 +143,7 @@ const NoteEditorScreen = ({ theme, isDarkMode, onGoBack }) => {
                 { backgroundColor: isDarkMode ? 'rgba(15,15,26,0.55)' : 'rgba(108,99,255,0.45)' },
               ]}
             >
-              {/* Back and Save Buttons */}
+              {/* Top Buttons Row */}
               <View
                 style={[
                   styles.headerButtons,
@@ -160,32 +176,57 @@ const NoteEditorScreen = ({ theme, isDarkMode, onGoBack }) => {
                   </Pressable>
                 </Animated.View>
 
-                {/* Save Button */}
-                <Animated.View
-                  style={{ transform: [{ scale: saveScale }] }}
-                >
-                  <Pressable
-                    onPressIn={() => handleButtonPressIn(saveScale)}
-                    onPressOut={() => handleButtonPressOut(saveScale)}
-                    style={({ pressed }) => [
-                      styles.headerButton,
-                      styles.saveButton,
-                      { backgroundColor: theme.accent },
-                      pressed && { opacity: 0.8 },
-                    ]}
-                    accessibilityRole="button"
-                    accessibilityLabel="Save note"
+                <View style={styles.rightButtons}>
+                  {/* Delete Button */}
+                  {note && (
+                    <Animated.View
+                      style={{ transform: [{ scale: deleteScale }] }}
+                    >
+                      <Pressable
+                        onPressIn={() => handleButtonPressIn(deleteScale)}
+                        onPressOut={() => handleButtonPressOut(deleteScale)}
+                        onPress={() => onDelete(note.id)}
+                        style={({ pressed }) => [
+                          styles.headerButton,
+                          styles.deleteButton,
+                          pressed && { opacity: 0.8 },
+                        ]}
+                        accessibilityRole="button"
+                        accessibilityLabel="Delete note"
+                      >
+                        <Text style={styles.deleteButtonText}>Delete</Text>
+                      </Pressable>
+                    </Animated.View>
+                  )}
+
+                  {/* Save Button */}
+                  <Animated.View
+                    style={{ transform: [{ scale: saveScale }] }}
                   >
-                    <Text style={styles.saveButtonText}>Save</Text>
-                    <Text style={styles.saveButtonIcon}>✓</Text>
-                  </Pressable>
-                </Animated.View>
+                    <Pressable
+                      onPressIn={() => handleButtonPressIn(saveScale)}
+                      onPressOut={() => handleButtonPressOut(saveScale)}
+                      onPress={handleSaveNote}
+                      style={({ pressed }) => [
+                        styles.headerButton,
+                        styles.saveButton,
+                        { backgroundColor: theme.accent },
+                        pressed && { opacity: 0.8 },
+                      ]}
+                      accessibilityRole="button"
+                      accessibilityLabel="Save note"
+                    >
+                      <Text style={styles.saveButtonText}>Save</Text>
+                      <Text style={styles.saveButtonIcon}>✓</Text>
+                    </Pressable>
+                  </Animated.View>
+                </View>
               </View>
 
               {/* Header Title Info */}
               <View style={styles.headerInfo}>
                 <Text style={styles.headerTitle}>
-                  {title.length > 0 ? 'Editing Note' : 'New Note'}
+                  {note ? 'Editing Note' : 'New Note'}
                 </Text>
                 <Text style={styles.headerDate}>
                   {dateString} · {timeString}
@@ -224,6 +265,31 @@ const NoteEditorScreen = ({ theme, isDarkMode, onGoBack }) => {
               >
                 {title.length}/100
               </Text>
+            </View>
+
+            {/* Category Selector */}
+            <View style={styles.categoryContainer}>
+              <Text style={[styles.contentLabel, { color: theme.textSecondary }]}>Category</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroll}>
+                {Object.keys(CATEGORY_COLORS).map(cat => (
+                  <Pressable
+                    key={cat}
+                    onPress={() => setCategory(cat)}
+                    style={[
+                      styles.categoryBadge,
+                      { backgroundColor: category === cat ? CATEGORY_COLORS[cat] : theme.background },
+                      { borderColor: CATEGORY_COLORS[cat] }
+                    ]}
+                  >
+                    <Text style={[
+                      styles.categoryText,
+                      { color: category === cat ? '#FFF' : CATEGORY_COLORS[cat] }
+                    ]}>
+                      {cat}
+                    </Text>
+                  </Pressable>
+                ))}
+              </ScrollView>
             </View>
 
             {/* Content Label */}
@@ -344,6 +410,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  rightButtons: {
+    flexDirection: 'row',
+    gap: 8,
+  },
   headerButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -364,6 +434,15 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#FFFFFF',
     fontWeight: '600',
+    letterSpacing: 0.2,
+  },
+  deleteButton: {
+    backgroundColor: '#EF4444',
+  },
+  deleteButtonText: {
+    fontSize: 15,
+    color: '#FFFFFF',
+    fontWeight: '700',
     letterSpacing: 0.2,
   },
   saveButton: {
@@ -427,12 +506,32 @@ const styles = StyleSheet.create({
   },
   counterRow: {
     alignItems: 'flex-end',
-    marginBottom: 22,
+    marginBottom: 12,
   },
   counterText: {
     fontSize: 12,
     fontWeight: '500',
     letterSpacing: 0.3,
+  },
+
+  // Category
+  categoryContainer: {
+    marginBottom: 20,
+  },
+  categoryScroll: {
+    marginTop: 8,
+    paddingBottom: 8,
+  },
+  categoryBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    marginRight: 8,
+  },
+  categoryText: {
+    fontSize: 13,
+    fontWeight: '600',
   },
 
   // Content

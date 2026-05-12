@@ -14,14 +14,13 @@ import {
   StatusBar,
 } from 'react-native';
 import NoteCard from './NoteCard';
-import { NOTES } from '../constants/mockData';
 
 /**
  * NotesListingScreen – View 1
  * Displays all notes in a scrollable FlatList with search functionality,
  * dark/light mode toggle, and responsive layout.
  */
-const NotesListingScreen = ({ theme, isDarkMode, onToggleTheme }) => {
+const NotesListingScreen = ({ theme, isDarkMode, onToggleTheme, notes, onEditNote, onAddNote, onTogglePin }) => {
   const dimensions = useWindowDimensions();
   const [searchQuery, setSearchQuery] = useState('');
   const headerFade = useRef(new Animated.Value(0)).current;
@@ -46,12 +45,12 @@ const NotesListingScreen = ({ theme, isDarkMode, onToggleTheme }) => {
   }, [headerFade, headerSlide]);
 
   // Filter notes based on search query
-  const filteredNotes = NOTES.filter((note) => {
+  const filteredNotes = (notes || []).filter((note) => {
     const query = searchQuery.toLowerCase();
     return (
-      note.title.toLowerCase().includes(query) ||
-      note.content.toLowerCase().includes(query) ||
-      note.category.toLowerCase().includes(query)
+      (note.title && note.title.toLowerCase().includes(query)) ||
+      (note.content && note.content.toLowerCase().includes(query)) ||
+      (note.category && note.category.toLowerCase().includes(query))
     );
   });
 
@@ -70,6 +69,8 @@ const NotesListingScreen = ({ theme, isDarkMode, onToggleTheme }) => {
       theme={theme}
       index={index}
       dimensions={dimensions}
+      onPress={() => onEditNote(item)}
+      onLongPress={() => onTogglePin(item.id)}
     />
   );
 
@@ -222,6 +223,7 @@ const NotesListingScreen = ({ theme, isDarkMode, onToggleTheme }) => {
 
       {/* Floating Action Button */}
       <Pressable
+        onPress={onAddNote}
         style={({ pressed }) => [
           styles.fab,
           { backgroundColor: theme.accent },

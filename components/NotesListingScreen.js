@@ -13,6 +13,7 @@ import {
   Platform,
   StatusBar,
 } from 'react-native';
+import { Ionicons, Feather } from '@expo/vector-icons';
 import NoteCard from './NoteCard';
 
 /**
@@ -110,24 +111,20 @@ const NotesListingScreen = ({ theme, isDarkMode, onToggleTheme, notes, onEditNot
             >
               My Notes
             </Text>
-            <Text
-              style={[
-                styles.noteCountBadge,
-                {
-                  backgroundColor: theme.accentLight,
-                  color: theme.accent,
-                },
-              ]}
-            >
-              {noteCount}
-            </Text>
+            <View style={[styles.noteCountBadge, { backgroundColor: theme.accentLight }]}>
+              <Text style={{ color: theme.accent, fontWeight: '700', fontSize: 13 }}>
+                {noteCount}
+              </Text>
+            </View>
           </View>
 
           {/* Dark/Light Mode Toggle */}
           <View style={styles.themeToggle}>
-            <Text style={[styles.themeIcon]}>
-              {isDarkMode ? '🌙' : '☀️'}
-            </Text>
+            <Ionicons
+              name={isDarkMode ? 'moon' : 'sunny'}
+              size={20}
+              color={theme.textPrimary}
+            />
             <Switch
               value={isDarkMode}
               onValueChange={onToggleTheme}
@@ -159,7 +156,7 @@ const NotesListingScreen = ({ theme, isDarkMode, onToggleTheme, notes, onEditNot
             },
           ]}
         >
-          <Text style={[styles.searchIcon]}>🔍</Text>
+          <Feather name="search" size={18} color={theme.searchIcon} style={styles.searchIcon} />
           <TextInput
             style={[styles.searchInput, { color: theme.searchText }]}
             placeholder="Search notes, categories..."
@@ -175,14 +172,7 @@ const NotesListingScreen = ({ theme, isDarkMode, onToggleTheme, notes, onEditNot
               style={styles.clearButton}
               hitSlop={8}
             >
-              <Text
-                style={[
-                  styles.clearButtonText,
-                  { color: theme.textTertiary },
-                ]}
-              >
-                ✕
-              </Text>
+              <Feather name="x" size={18} color={theme.textTertiary} />
             </Pressable>
           )}
         </View>
@@ -200,7 +190,7 @@ const NotesListingScreen = ({ theme, isDarkMode, onToggleTheme, notes, onEditNot
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <View style={styles.emptyState}>
-            <Text style={[styles.emptyIcon]}>📝</Text>
+            <Feather name="file-text" size={48} color={theme.textTertiary} style={styles.emptyIcon} />
             <Text
               style={[
                 styles.emptyTitle,
@@ -226,13 +216,13 @@ const NotesListingScreen = ({ theme, isDarkMode, onToggleTheme, notes, onEditNot
         onPress={onAddNote}
         style={({ pressed }) => [
           styles.fab,
-          { backgroundColor: theme.accent },
+          { backgroundColor: theme.accent, shadowColor: theme.accent },
           pressed && styles.fabPressed,
         ]}
         accessibilityRole="button"
         accessibilityLabel="Create new note"
       >
-        <Text style={styles.fabIcon}>+</Text>
+        <Feather name="plus" size={28} color="#FFFFFF" />
       </Pressable>
     </SafeAreaView>
   );
@@ -244,9 +234,9 @@ const styles = StyleSheet.create({
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
   headerContainer: {
-    paddingHorizontal: 22,
+    paddingHorizontal: 24,
     paddingTop: 16,
-    paddingBottom: 12,
+    paddingBottom: 16,
   },
   headerContainerTablet: {
     paddingHorizontal: 40,
@@ -256,72 +246,63 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 4,
+    marginBottom: 6,
   },
   titleGroup: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
   },
   appTitle: {
-    fontSize: 30,
+    fontSize: 32,
     fontWeight: '800',
-    letterSpacing: -0.5,
+    letterSpacing: -0.8,
   },
   noteCountBadge: {
-    fontSize: 13,
-    fontWeight: '700',
-    paddingHorizontal: 10,
-    paddingVertical: 3,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
     borderRadius: 12,
-    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   themeToggle: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-  },
-  themeIcon: {
-    fontSize: 18,
+    gap: 8,
   },
   switchStyle: {
-    transform: [{ scaleX: 0.85 }, { scaleY: 0.85 }],
+    transform: [{ scaleX: 0.9 }, { scaleY: 0.9 }],
   },
   subtitle: {
-    fontSize: 15,
-    fontWeight: '400',
-    marginBottom: 16,
+    fontSize: 16,
+    fontWeight: '500',
+    marginBottom: 20,
     letterSpacing: 0.2,
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    paddingVertical: Platform.OS === 'ios' ? 12 : 4,
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 6,
     borderWidth: 1,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   searchIcon: {
-    fontSize: 16,
-    marginRight: 10,
+    marginRight: 12,
   },
   searchInput: {
     flex: 1,
-    fontSize: 15,
-    fontWeight: '400',
-    letterSpacing: 0.1,
+    fontSize: 16,
+    fontWeight: '500',
+    letterSpacing: 0.2,
   },
   clearButton: {
     padding: 4,
   },
-  clearButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
   listContent: {
-    paddingHorizontal: 22,
-    paddingTop: 10,
+    paddingHorizontal: 24,
+    paddingTop: 12,
     paddingBottom: 100,
   },
   listContentTablet: {
@@ -330,45 +311,39 @@ const styles = StyleSheet.create({
   emptyState: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 80,
+    paddingTop: 100,
   },
   emptyIcon: {
-    fontSize: 48,
-    marginBottom: 16,
+    marginBottom: 20,
+    opacity: 0.6,
   },
   emptyTitle: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: '700',
-    marginBottom: 6,
+    marginBottom: 8,
+    letterSpacing: -0.3,
   },
   emptySubtitle: {
-    fontSize: 14,
-    fontWeight: '400',
+    fontSize: 15,
+    fontWeight: '500',
   },
   fab: {
     position: 'absolute',
-    bottom: 30,
-    right: 24,
-    width: 58,
-    height: 58,
-    borderRadius: 29,
+    bottom: 34,
+    right: 28,
+    width: 62,
+    height: 62,
+    borderRadius: 31,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#6C63FF',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.35,
-    shadowRadius: 12,
-    elevation: 8,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.4,
+    shadowRadius: 16,
+    elevation: 10,
   },
   fabPressed: {
     transform: [{ scale: 0.92 }],
     shadowOpacity: 0.2,
-  },
-  fabIcon: {
-    fontSize: 30,
-    color: '#FFFFFF',
-    fontWeight: '300',
-    lineHeight: 32,
   },
 });
 

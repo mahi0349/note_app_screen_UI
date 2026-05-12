@@ -14,6 +14,7 @@ import {
   StatusBar,
   Animated,
 } from 'react-native';
+import { Ionicons, Feather } from '@expo/vector-icons';
 import { CATEGORY_COLORS } from '../constants/mockData';
 
 /**
@@ -140,7 +141,7 @@ const NoteEditorScreen = ({ theme, isDarkMode, onGoBack, note, onSave, onDelete 
             <View
               style={[
                 styles.headerOverlay,
-                { backgroundColor: isDarkMode ? 'rgba(15,15,26,0.55)' : 'rgba(108,99,255,0.45)' },
+                { backgroundColor: theme.headerOverlay },
               ]}
             >
               {/* Top Buttons Row */}
@@ -171,8 +172,7 @@ const NoteEditorScreen = ({ theme, isDarkMode, onGoBack, note, onSave, onDelete 
                     accessibilityRole="button"
                     accessibilityLabel="Go back"
                   >
-                    <Text style={styles.backButtonIcon}>←</Text>
-                    <Text style={styles.backButtonText}>Back</Text>
+                    <Feather name="arrow-left" size={20} color="#FFFFFF" />
                   </Pressable>
                 </Animated.View>
 
@@ -194,7 +194,7 @@ const NoteEditorScreen = ({ theme, isDarkMode, onGoBack, note, onSave, onDelete 
                         accessibilityRole="button"
                         accessibilityLabel="Delete note"
                       >
-                        <Text style={styles.deleteButtonText}>Delete</Text>
+                        <Feather name="trash-2" size={18} color="#FFFFFF" />
                       </Pressable>
                     </Animated.View>
                   )}
@@ -217,7 +217,7 @@ const NoteEditorScreen = ({ theme, isDarkMode, onGoBack, note, onSave, onDelete 
                       accessibilityLabel="Save note"
                     >
                       <Text style={styles.saveButtonText}>Save</Text>
-                      <Text style={styles.saveButtonIcon}>✓</Text>
+                      <Feather name="check" size={18} color="#FFFFFF" />
                     </Pressable>
                   </Animated.View>
                 </View>
@@ -394,15 +394,15 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   headerImageStyle: {
-    borderBottomLeftRadius: 28,
-    borderBottomRightRadius: 28,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
   },
   headerOverlay: {
     flex: 1,
-    borderBottomLeftRadius: 28,
-    borderBottomRightRadius: 28,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
+    paddingHorizontal: 24,
     paddingBottom: 24,
   },
   headerButtons: {
@@ -417,121 +417,104 @@ const styles = StyleSheet.create({
   headerButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 24,
-    gap: 6,
+    height: 44,
+    borderRadius: 22,
+    gap: 8,
   },
   backButton: {
     backgroundColor: 'rgba(255,255,255,0.2)',
-  },
-  backButtonIcon: {
-    fontSize: 18,
-    color: '#FFFFFF',
-    fontWeight: '600',
-  },
-  backButtonText: {
-    fontSize: 15,
-    color: '#FFFFFF',
-    fontWeight: '600',
-    letterSpacing: 0.2,
+    width: 44,
+    paddingHorizontal: 0,
   },
   deleteButton: {
     backgroundColor: '#EF4444',
-  },
-  deleteButtonText: {
-    fontSize: 15,
-    color: '#FFFFFF',
-    fontWeight: '700',
-    letterSpacing: 0.2,
+    width: 44,
+    paddingHorizontal: 0,
   },
   saveButton: {
-    shadowColor: '#6C63FF',
+    shadowColor: '#1E293B',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
     elevation: 4,
   },
   saveButtonText: {
-    fontSize: 15,
-    color: '#FFFFFF',
-    fontWeight: '700',
-    letterSpacing: 0.2,
-  },
-  saveButtonIcon: {
     fontSize: 16,
     color: '#FFFFFF',
     fontWeight: '700',
+    letterSpacing: 0.2,
   },
   headerInfo: {
     paddingTop: 10,
   },
   headerTitle: {
-    fontSize: 26,
+    fontSize: 30,
     fontWeight: '800',
     color: '#FFFFFF',
-    letterSpacing: -0.3,
-    marginBottom: 4,
+    letterSpacing: -0.5,
+    marginBottom: 6,
   },
   headerDate: {
-    fontSize: 13,
-    color: 'rgba(255,255,255,0.75)',
+    fontSize: 14,
+    color: 'rgba(255,255,255,0.85)',
     fontWeight: '500',
     letterSpacing: 0.3,
   },
 
   // Editor Body
   editorBody: {
-    paddingHorizontal: 22,
-    paddingTop: 28,
+    paddingHorizontal: 24,
+    paddingTop: 32,
     flex: 1,
   },
   editorBodyTablet: {
     paddingHorizontal: 48,
-    paddingTop: 36,
+    paddingTop: 40,
   },
 
   // Title Input
   titleInput: {
-    fontSize: 22,
-    fontWeight: '700',
-    letterSpacing: -0.2,
+    fontSize: 24,
+    fontWeight: '800',
+    letterSpacing: -0.5,
     paddingVertical: 14,
     borderBottomWidth: 2,
-    marginBottom: 4,
+    marginBottom: 6,
   },
   titleInputTablet: {
-    fontSize: 26,
+    fontSize: 28,
     paddingVertical: 18,
   },
   counterRow: {
     alignItems: 'flex-end',
-    marginBottom: 12,
+    marginBottom: 16,
   },
   counterText: {
-    fontSize: 12,
-    fontWeight: '500',
+    fontSize: 13,
+    fontWeight: '600',
     letterSpacing: 0.3,
   },
 
   // Category
   categoryContainer: {
-    marginBottom: 20,
+    marginBottom: 24,
   },
   categoryScroll: {
-    marginTop: 8,
+    marginTop: 10,
     paddingBottom: 8,
   },
   categoryBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
     borderRadius: 20,
-    borderWidth: 1,
-    marginRight: 8,
+    borderWidth: 1.5,
+    marginRight: 10,
   },
   categoryText: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 14,
+    fontWeight: '700',
   },
 
   // Content
@@ -539,34 +522,34 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 12,
   },
   contentLabel: {
     fontSize: 14,
-    fontWeight: '600',
-    letterSpacing: 0.3,
+    fontWeight: '700',
+    letterSpacing: 0.5,
     textTransform: 'uppercase',
   },
   wordCount: {
-    fontSize: 12,
-    fontWeight: '500',
+    fontSize: 13,
+    fontWeight: '600',
     letterSpacing: 0.2,
   },
   contentInput: {
-    fontSize: 16,
-    lineHeight: 26,
-    letterSpacing: 0.15,
-    borderRadius: 16,
+    fontSize: 17,
+    lineHeight: 28,
+    letterSpacing: 0.2,
+    borderRadius: 20,
     borderWidth: 1.5,
-    padding: 18,
-    minHeight: 220,
+    padding: 20,
+    minHeight: 260,
     fontWeight: '400',
   },
   contentInputTablet: {
-    minHeight: 320,
-    padding: 24,
-    fontSize: 17,
-    lineHeight: 28,
+    minHeight: 360,
+    padding: 28,
+    fontSize: 19,
+    lineHeight: 32,
   },
 
   // Bottom Bar
@@ -574,29 +557,29 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: 18,
-    paddingBottom: 30,
-    marginTop: 20,
+    paddingTop: 20,
+    paddingBottom: 34,
+    marginTop: 24,
     borderTopWidth: 1,
   },
   bottomBarLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
   },
   statusDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
   },
   statusText: {
-    fontSize: 13,
-    fontWeight: '500',
+    fontSize: 14,
+    fontWeight: '600',
     letterSpacing: 0.2,
   },
   charCount: {
-    fontSize: 13,
-    fontWeight: '500',
+    fontSize: 14,
+    fontWeight: '600',
     letterSpacing: 0.2,
   },
 });

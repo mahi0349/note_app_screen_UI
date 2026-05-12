@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Animated,
 } from 'react-native';
+import { Ionicons, Feather } from '@expo/vector-icons';
 import { CATEGORY_COLORS, formatDate } from '../constants/mockData';
 
 /**
@@ -95,7 +96,7 @@ const NoteCard = ({ note, theme, index, dimensions, onPress, onLongPress }) => {
                 { backgroundColor: theme.accentLight },
               ]}
             >
-              <Text style={[styles.pinnedIcon]}>📌</Text>
+              <Ionicons name="pin" size={14} color={theme.accent} />
             </View>
           )}
         </View>
@@ -118,11 +119,14 @@ const NoteCard = ({ note, theme, index, dimensions, onPress, onLongPress }) => {
 
         {/* Footer: Date */}
         <View style={styles.cardFooter}>
-          <Text
-            style={[styles.noteDate, { color: theme.textTertiary }]}
-          >
-            {formatDate(note.date)}
-          </Text>
+          <View style={styles.dateContainer}>
+            <Feather name="calendar" size={12} color={theme.textTertiary} style={styles.dateIcon} />
+            <Text
+              style={[styles.noteDate, { color: theme.textTertiary }]}
+            >
+              {formatDate(note.date)}
+            </Text>
+          </View>
           <View
             style={[
               styles.categoryDot,
@@ -145,59 +149,56 @@ const NoteCard = ({ note, theme, index, dimensions, onPress, onLongPress }) => {
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 16,
-    padding: 18,
-    marginBottom: 14,
+    borderRadius: 24,
+    padding: 20,
+    marginBottom: 16,
     borderWidth: 1,
-    shadowOffset: { width: 0, height: 4 },
-    shadowRadius: 12,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 6 },
+    shadowRadius: 16,
+    elevation: 4,
     position: 'relative',
     overflow: 'hidden',
   },
   cardTablet: {
-    padding: 22,
-    marginBottom: 18,
-    borderRadius: 20,
+    padding: 24,
+    marginBottom: 20,
+    borderRadius: 28,
   },
   cardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 12,
   },
   categoryBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
     borderRadius: 20,
   },
   categoryText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     letterSpacing: 0.5,
     textTransform: 'uppercase',
   },
   pinnedBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pinnedIcon: {
-    fontSize: 12,
-  },
   noteTitle: {
-    fontSize: 17,
-    fontWeight: '700',
-    lineHeight: 24,
-    marginBottom: 6,
-    letterSpacing: 0.15,
+    fontSize: 19,
+    fontWeight: '800',
+    lineHeight: 26,
+    marginBottom: 8,
+    letterSpacing: -0.2,
   },
   noteContent: {
-    fontSize: 14,
-    lineHeight: 21,
-    marginBottom: 14,
+    fontSize: 15,
+    lineHeight: 22,
+    marginBottom: 16,
     letterSpacing: 0.1,
   },
   cardFooter: {
@@ -205,23 +206,31 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+  dateContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  dateIcon: {
+    marginRight: 6,
+  },
   noteDate: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '500',
-    letterSpacing: 0.3,
+    letterSpacing: 0.2,
   },
   categoryDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
   },
   accentBar: {
     position: 'absolute',
     left: 0,
-    top: 14,
-    bottom: 14,
-    width: 3.5,
-    borderRadius: 2,
+    top: 20,
+    bottom: 20,
+    width: 4,
+    borderTopRightRadius: 4,
+    borderBottomRightRadius: 4,
   },
 });
 

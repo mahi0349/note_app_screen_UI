@@ -1,30 +1,30 @@
 /**
  * Theme configuration for Dark and Light modes
- * Provides a cohesive color palette for the Notes App
+ * Provides a cohesive, premium color palette for the Notes App
  */
 
 export const lightTheme = {
   // Backgrounds
-  background: '#F5F3EF',
+  background: '#F8F9FA', // Softer white/gray background
   surface: '#FFFFFF',
   surfaceElevated: '#FAFAFA',
   cardBackground: '#FFFFFF',
 
   // Text
-  textPrimary: '#1A1A2E',
+  textPrimary: '#111827', // Richer black
   textSecondary: '#6B7280',
   textTertiary: '#9CA3AF',
-  textPlaceholder: '#B0B7C3',
+  textPlaceholder: '#CBD5E1',
 
-  // Accent & Brand
-  accent: '#6C63FF',
-  accentLight: '#E8E6FF',
-  accentDark: '#4F46E5',
+  // Accent & Brand (Vibrant Purple/Indigo)
+  accent: '#5B4EF5',
+  accentLight: '#EBE9FE',
+  accentDark: '#4338CA',
 
   // Borders & Dividers
-  border: '#E5E7EB',
-  borderLight: '#F0F0F0',
-  divider: '#EEEEEE',
+  border: '#E2E8F0',
+  borderLight: '#F1F5F9',
+  divider: '#F1F5F9',
 
   // Status
   success: '#10B981',
@@ -32,59 +32,59 @@ export const lightTheme = {
   danger: '#EF4444',
 
   // Shadows
-  shadowColor: '#000000',
-  shadowOpacity: 0.06,
+  shadowColor: '#1E293B',
+  shadowOpacity: 0.08,
 
   // Search Bar
-  searchBackground: '#F0EDE8',
-  searchText: '#374151',
-  searchIcon: '#9CA3AF',
+  searchBackground: '#F1F5F9',
+  searchText: '#1E293B',
+  searchIcon: '#64748B',
 
   // Toggle
-  toggleTrack: '#D1D5DB',
-  toggleTrackActive: '#6C63FF',
+  toggleTrack: '#CBD5E1',
+  toggleTrackActive: '#5B4EF5',
   toggleThumb: '#FFFFFF',
 
   // Button
-  buttonPrimary: '#6C63FF',
+  buttonPrimary: '#5B4EF5',
   buttonPrimaryText: '#FFFFFF',
-  buttonSecondary: '#F3F4F6',
-  buttonSecondaryText: '#374151',
+  buttonSecondary: '#F8FAFC',
+  buttonSecondaryText: '#1E293B',
 
   // Input
   inputBackground: '#FFFFFF',
-  inputBorder: '#E5E7EB',
-  inputFocusBorder: '#6C63FF',
+  inputBorder: '#E2E8F0',
+  inputFocusBorder: '#5B4EF5',
 
   // Status bar
   statusBarStyle: 'dark-content',
 
   // Header overlay
-  headerOverlay: 'rgba(255, 255, 255, 0.15)',
+  headerOverlay: 'rgba(255, 255, 255, 0.25)',
 };
 
 export const darkTheme = {
-  // Backgrounds
-  background: '#0F0F1A',
-  surface: '#1A1A2E',
-  surfaceElevated: '#222240',
-  cardBackground: '#1A1A2E',
+  // Backgrounds (Deep dark blue/gray for OLED friendly but rich look)
+  background: '#0B0F19',
+  surface: '#111827',
+  surfaceElevated: '#1F2937',
+  cardBackground: '#111827',
 
   // Text
-  textPrimary: '#F1F1F6',
-  textSecondary: '#A0A3BD',
-  textTertiary: '#6B6F8D',
-  textPlaceholder: '#4A4E6E',
+  textPrimary: '#F8FAFC',
+  textSecondary: '#94A3B8',
+  textTertiary: '#64748B',
+  textPlaceholder: '#475569',
 
   // Accent & Brand
-  accent: '#7C74FF',
-  accentLight: '#2A2650',
-  accentDark: '#6C63FF',
+  accent: '#818CF8',
+  accentLight: '#1E1B4B',
+  accentDark: '#4F46E5',
 
   // Borders & Dividers
-  border: '#2D2D48',
-  borderLight: '#252540',
-  divider: '#2A2A42',
+  border: '#1E293B',
+  borderLight: '#1E293B',
+  divider: '#1E293B',
 
   // Status
   success: '#34D399',
@@ -93,34 +93,34 @@ export const darkTheme = {
 
   // Shadows
   shadowColor: '#000000',
-  shadowOpacity: 0.3,
+  shadowOpacity: 0.5,
 
   // Search Bar
-  searchBackground: '#1A1A2E',
-  searchText: '#E5E7EB',
-  searchIcon: '#6B6F8D',
+  searchBackground: '#1E293B',
+  searchText: '#F1F5F9',
+  searchIcon: '#94A3B8',
 
   // Toggle
-  toggleTrack: '#2D2D48',
-  toggleTrackActive: '#7C74FF',
+  toggleTrack: '#334155',
+  toggleTrackActive: '#818CF8',
   toggleThumb: '#FFFFFF',
 
   // Button
-  buttonPrimary: '#7C74FF',
+  buttonPrimary: '#818CF8',
   buttonPrimaryText: '#FFFFFF',
-  buttonSecondary: '#1A1A2E',
-  buttonSecondaryText: '#E5E7EB',
+  buttonSecondary: '#1E293B',
+  buttonSecondaryText: '#F8FAFC',
 
   // Input
-  inputBackground: '#1A1A2E',
-  inputBorder: '#2D2D48',
-  inputFocusBorder: '#7C74FF',
+  inputBackground: '#111827',
+  inputBorder: '#1E293B',
+  inputFocusBorder: '#818CF8',
 
   // Status bar
   statusBarStyle: 'light-content',
 
   // Header overlay
-  headerOverlay: 'rgba(0, 0, 0, 0.35)',
+  headerOverlay: 'rgba(11, 15, 25, 0.45)',
 };
 
 /**
@@ -131,3 +131,4 @@ export const darkTheme = {
 export const getTheme = (colorScheme) => {
   return colorScheme === 'dark' ? darkTheme : lightTheme;
 };
+
